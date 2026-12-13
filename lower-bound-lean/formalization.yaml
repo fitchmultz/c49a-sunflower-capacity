@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A lower bound for the Erdős–Szemerédi 3-sunflower-free capacity"
+  description: >-
+    G. Du constructed a 26-point block of 105,476 sets and formalized the bound
+    C_49 > 1.570428740017865. Mitchel Fultz added ten sets with one full and
+    one empty pendant and adapted the proof to the resulting 105,486 sets.
+    The port counts in row order are 16010, 26421, 26421, 36634.
+    The new bound is C_49 >= (26421 + sqrt(586510340))^(1/24) > 1.570435863839853.
+  authors: ["G. Du", "Mitchel Fultz"]
+  responsible_maintainers: ["Mitchel Fultz"]
+  license: "CC-BY-NC-SA-4.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+
+sources:
+  - title: "Ten additions to a 26-point block"
+    authors: ["Mitchel Fultz"]
+    type: "original-proof"
+    location: "README.md, The block and Open chains"
+    relationship: "formalizes"
+  - title: "Erdős–Szemerédi 3-Sunflower-Free Capacity Lower Bound (C_49a)"
+    authors: ["G. Du"]
+    id: "https://github.com/math-optimization-problems/c49a-sunflower-capacity/tree/9ce18c618dca636f3bbdf02f5304ba8b5ff20489"
+    type: "repository"
+    location: "lower-bound-lean, 12 Dec 2026"
+    relationship: "adapts"
+    license: "CC-BY-NC-SA-4.0"
+    note: "The original block, the gluing argument and the passage to the limit."
+  - title: "Intersection statements for systems of sets"
+    authors: ["W. A. Deuber", "P. Erdős", "D. S. Gunderson", "A. V. Kostochka", "A. G. Meyer"]
+    id: "doi:10.1006/jcta.1997.2778"
+    type: "article"
+    location: "Lemma 4.4"
+    relationship: "background"
+    note: "Gluing along opposite ports."
+  - title: "Small base families for the 3-sunflower-free capacity"
+    id: "https://github.com/joshua17-create/sunflower-lower-bound/tree/6e34d78ab482f4cfd5a5ece62a6d06141e3e8c8d"
+    type: "repository"
+    location: "z11_family_masks.txt"
+    relationship: "background"
+    note: "The 121 masks of the pendant family H."
+  - title: "Erdős–Szemerédi 3-sunflower-free capacity"
+    id: "https://teorth.github.io/optimizationproblems/constants/49a.html"
+    type: "web page"
+    relationship: "background"
+    note: "Definition of constant 49a."
+
+related_formalizations:
+  - id: "https://github.com/math-optimization-problems/c49a-sunflower-capacity/tree/9ce18c618dca636f3bbdf02f5304ba8b5ff20489/lower-bound-lean"
+    relationship: "adapts"
+    note: "G. Du's Lean proof for the 105,476-set block."
+
+status:
+  scope: >-
+    The Lean proof gives the radical bound and the strict decimal bound,
+    and proves that f(n) > (1.570435863839853)^n for all sufficiently large n.
+    The finite check at n = 844424930131970 and the comparison of the 650
+    ordered pairs of ports are separate from the formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "C49aSunflower.c49a_sunflower_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "C49aSunflower.augmented_rate_bounds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "Du reports AI assistance with the original formalization."
+    - method: "agent"
+      prompting_notes: "AI agents assisted with the ten additions, the Lean proof, the Python verifier and the note."
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Checked with Lean 4.36.0. The placeholder in Challenge.lean is excluded
+    from the proof and the sorry count. No independent review is claimed.
